@@ -1,6 +1,9 @@
 <script setup>
     import { ref } from 'vue'
+    import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
+    import { useRouter } from "vue-router"
 
+    const router = useRouter()
     const showDiv = ref(true)
 
     const default_val = 25
@@ -36,6 +39,12 @@
     }
 
     var acts = ref(["start"])
+
+onMounted(() => {
+    if (!localStorage.getItem("token")) {
+        router.push("/login")
+    }
+})
 </script>
 
 <template>

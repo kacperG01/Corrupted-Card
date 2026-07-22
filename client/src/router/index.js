@@ -4,6 +4,8 @@ import Home from '../views/Home.vue'
 import About from '../views/About.vue'
 import Tarot from '@/views/Tarot.vue'
 import Logs from '@/views/Logs.vue'
+import UserLogin from '@/views/UserLogin.vue'
+import UserRegister from '@/views/UserRegister.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -27,6 +29,16 @@ const router = createRouter({
       path: '/logs',
       name: 'Logs',
       component: Logs
+    },
+    {
+      path: '/login',
+      name: 'UserLogin',
+      component: UserLogin
+    },
+    {
+      path: '/register',
+      name: 'UserRegister',
+      component: UserRegister
     }
   ]
 })

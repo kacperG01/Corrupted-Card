@@ -1,11 +1,14 @@
 <script setup>
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
+    import { useRouter } from "vue-router"
     import imagefriend from '../assets/audio/imagefriend.mp3'
     import charjoined from '../assets/audio/charjoined.ogg'
     import THE_HOLY from '../assets/audio/THE_HOLY.ogg'
     import sadchord2 from '../assets/audio/sadchord2.ogg'
     import uhoh from '../assets/audio/uhoh.ogg'
+
+    const router = useRouter()
 
     var attempts = ref(8)
     var wishes = ref(3)
@@ -388,7 +391,6 @@
             corrupted_card: x
         }
 
-        alert(JSON.stringify(payload))
         try {
             let response
             response = await fetch('http://localhost:8000/gameLog/createtest', {
@@ -426,6 +428,12 @@
         card.corrupted = true
         corrupted_number.value = card.num
     })
+
+onMounted(() => {
+    if (!localStorage.getItem("token")) {
+        router.push("/login")
+    }
+})
 </script>
 
 <template>

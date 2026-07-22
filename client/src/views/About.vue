@@ -1,5 +1,8 @@
 <script setup>
     import { ref } from 'vue'
+    import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
+    import { useRouter } from "vue-router"
+    const router = useRouter()
 
     const boxtext = ref('')
     const inpCount = ref(0)
@@ -15,6 +18,12 @@
     const getKEy = () => {
       alert('E')
     }
+
+onMounted(() => {
+    if (!localStorage.getItem("token")) {
+        router.push("/login")
+    }
+})
 </script>
 
 <template>

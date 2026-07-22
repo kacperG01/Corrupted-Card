@@ -18,6 +18,7 @@ router = APIRouter(
               
 SECRET_KEY = 'hfwjwo1hfwoz3yoqdsf3qog7hvs4rsj2uccr0ghitt6togh6odw0oddzwqohwcb0'
 ALGORITHM = 'HS256'
+ACCESS_TOKEN_MINUTES = 30
 
 bcrypt_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token')
