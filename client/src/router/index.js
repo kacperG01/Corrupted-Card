@@ -7,28 +7,41 @@ import Logs from '@/views/Logs.vue'
 import UserLogin from '@/views/UserLogin.vue'
 import UserRegister from '@/views/UserRegister.vue'
 
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
       path: '/tarot',
       name: 'Tarot',
-      component: Tarot
+      component: Tarot,
+      meta: {
+          requiresAuth: true
+      }
     },
     {
       path: '/',
       name: 'Home',
-      component: Home
+      component: Home,
+      meta: {
+          requiresAuth: true
+      }
     },
     {
       path: '/about',
       name: 'About',
-      component: About
+      component: About,
+      meta: {
+          requiresAuth: true
+      }
     },
     {
       path: '/logs',
       name: 'Logs',
-      component: Logs
+      component: Logs,
+      meta: {
+          requiresAuth: true
+      }
     },
     {
       path: '/login',
@@ -41,6 +54,35 @@ const router = createRouter({
       component: UserRegister
     }
   ]
+})
+
+router.beforeEach((to, from, next) => {
+    const token = localStorage.getItem("token")
+
+    if (to.meta.requiresAuth) {
+
+        if (!token) {
+            next("/login")
+            return
+        }
+
+        try {
+            const decoded = jwtDecode(token)
+
+            if (decoded.exp < Date.now() / 1000) {
+                localStorage.removeItem("token")
+                next("/login")
+                return
+            }
+
+        } catch {
+            localStorage.removeItem("token")
+            next("/login")
+            return
+        }
+    }
+
+    next()
 })
 
 export default router

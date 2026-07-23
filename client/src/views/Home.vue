@@ -39,12 +39,6 @@
     }
 
     var acts = ref(["start"])
-
-onMounted(() => {
-    if (!localStorage.getItem("token")) {
-        router.push("/login")
-    }
-})
 </script>
 
 <template>

@@ -18,12 +18,6 @@
     const getKEy = () => {
       alert('E')
     }
-
-onMounted(() => {
-    if (!localStorage.getItem("token")) {
-        router.push("/login")
-    }
-})
 </script>
 
 <template>

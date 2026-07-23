@@ -2,11 +2,17 @@
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
     import { useRouter } from "vue-router"
+    import { jwtDecode } from "jwt-decode"
     import imagefriend from '../assets/audio/imagefriend.mp3'
     import charjoined from '../assets/audio/charjoined.ogg'
     import THE_HOLY from '../assets/audio/THE_HOLY.ogg'
     import sadchord2 from '../assets/audio/sadchord2.ogg'
     import uhoh from '../assets/audio/uhoh.ogg'
+
+    const token = localStorage.getItem("token")
+    const decoded = jwtDecode(token)
+    console.log(token)
+    console.log(decoded)
 
     const router = useRouter()
 
@@ -376,7 +382,7 @@
 
     const saveGameLog = async () => {
         let x
-        if(gameresult == 2){
+        if(gameresult.value == 2){
             x = "[REDACTED]"
         } else {
             x = corrupted_number.value
@@ -393,9 +399,11 @@
 
         try {
             let response
-            response = await fetch('http://localhost:8000/gameLog/createtest', {
+            response = await fetch('http://localhost:8000/gameLog/create', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json' ,
+                                "Authorization": `Bearer ${token}`
+                    },
                     body: JSON.stringify(payload),
                 })
 
@@ -427,13 +435,9 @@
         const card = card_list.value[r]
         card.corrupted = true
         corrupted_number.value = card.num
-    })
 
-onMounted(() => {
-    if (!localStorage.getItem("token")) {
-        router.push("/login")
-    }
-})
+        console.log(new Date(decoded.exp * 1000))
+    })
 </script>
 
 <template>

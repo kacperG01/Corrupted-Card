@@ -29,7 +29,7 @@ class GamelogRequest(BaseModel):
     rt_wish: int = Field()
     rt_truth: int = Field()
     game_date: datetime = Field()
-
+    corrupted_card: str = Field()
 
 
 #==========[ENDPOINTS]==========
@@ -112,3 +112,7 @@ async def create_project(db: db_dependency,
     db.commit()
 
     return gamelog_model
+
+@router.get("/test-auth")
+async def test_auth(user: user_dependency):
+    return user

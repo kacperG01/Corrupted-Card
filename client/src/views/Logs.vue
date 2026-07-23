@@ -2,7 +2,13 @@
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
     import { useRouter } from "vue-router"
+    import { jwtDecode } from "jwt-decode"
     const router = useRouter()
+
+    const token = localStorage.getItem("token")
+    const decoded = jwtDecode(token)
+    console.log(token)
+    console.log(decoded)
 
     const gamelogs = ref([])
     const loading = ref(false)
@@ -34,12 +40,6 @@
     }
 
     onMounted(fetchGamelogs)
-
-onMounted(() => {
-    if (!localStorage.getItem("token")) {
-        router.push("/login")
-    }
-})
 </script>
 
 <template>
@@ -47,7 +47,7 @@ onMounted(() => {
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     <div
     v-for="gl in gamelogs"
-    :key="gl.id">{{ gl.game_date }} - {{ gl.rt_vision }} - {{ gl.rt_wish }} - {{ gl.rt_truth }} - {{ result_tooltip(gl.result) }}</div>
+    :key="gl.id">{{ gl.game_date }} - {{ gl.rt_vision }} - {{ gl.rt_wish }} - {{ gl.rt_truth }} - {{ result_tooltip(gl.result) }} - {{ gl.corrupted_card }}</div>
 </div>
 
 
