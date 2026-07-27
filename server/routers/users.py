@@ -30,6 +30,9 @@ class UserVerification(BaseModel):
     password: str
     new_password: str = Field(min_length=6)
 
+class NewAvatar(BaseModel):
+    new_pic: int = Field(ge=0, le=25)
+
 
 
 #Pokaż informacje o obecnie zalogowanym użytkowniku.
@@ -54,5 +57,19 @@ async def change_password(user: user_dependency, db: db_dependency,
         raise HTTPException(status_code=401, detail='Error on password change')
     
     user_model.hashed_password = bcrypt_context.hash(user_verification.new_password)
+    db.add(user_model)
+    db.commit()
+
+
+
+#Zmień awatar obecnie zalogowanego użytkownika.
+@router.put("/avatar", status_code=status.HTTP_204_NO_CONTENT)
+async def change_avatar(user: user_dependency, db: db_dependency,
+                          new_avatar: NewAvatar):
+    if user is None:
+        raise HTTPException(status_code=401, detail='Authentication Failed')
+    user_model = db.query(Users).filter(Users.id == user.get('id')).first()
+    
+    user_model.avatar = new_avatar.new_pic
     db.add(user_model)
     db.commit()

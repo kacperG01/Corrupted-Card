@@ -4,7 +4,7 @@ import { jwtDecode } from "jwt-decode"
 import Home from '../views/Home.vue'
 import About from '../views/About.vue'
 import Tarot from '@/views/Tarot.vue'
-import Logs from '@/views/Logs.vue'
+import Profile from '@/views/Profile.vue'
 import UserLogin from '@/views/UserLogin.vue'
 import UserRegister from '@/views/UserRegister.vue'
 
@@ -37,9 +37,9 @@ const router = createRouter({
       }
     },
     {
-      path: '/logs',
-      name: 'Logs',
-      component: Logs,
+      path: '/profile',
+      name: 'Profile',
+      component: Profile,
       meta: {
           requiresAuth: true
       }

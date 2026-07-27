@@ -91,15 +91,15 @@ async def create_user(db: db_dependency,
         last_name=create_user_request.last_name,
         role=create_user_request.role,
         hashed_password=bcrypt_context.hash(create_user_request.password),
-        is_active=True
+        is_active=True,
+        avatar=0
     )
 
     db.add(create_user_model)
     db.commit()
 #Przykłady:
-#{"username": "TureAdmin","email": "trueadmin@mail.com","first_name": "X","last_name": "X","password": "ExecuteOrder66","role": "admin"}
-#{"username": "CasTheDev","email": "ctd@mail.com","first_name": "Kacper","last_name": "Golebiowski","password": "LetMeIn1337","role": "admin"}
-#{"username": "Star-lord","email": "starlord@mail.com","first_name": "Peter","last_name": "Quill","password": "LEGENDARY","role": "user"}
+#{"username": "Fate_Dealer_24","email": "fatedealer24@mail.com","first_name": "X","last_name": "X","password": "HandOfFate3When","role": "admin"}
+#{"username": "Star-lord","email": "starlord.gog@mail.com","first_name": "Peter","last_name": "Quill","password": "LEGENDARY","role": "user"}
 #{"username": "Monoco","email": "monoco33@mail.com","first_name": "Monoco","last_name": "Gestral","password": "NevronFeet","role": "user"}
 
 

@@ -1,0 +1,67 @@
+<script setup>
+    import { ref } from 'vue'
+    import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
+    import { jwtDecode } from "jwt-decode"
+
+    const token = localStorage.getItem("token")
+    const decoded = jwtDecode(token)
+
+    const gamelogs = ref([])
+    const loading = ref(false)
+    const error = ref('')
+
+
+    const fetchGamelogs = async () => {
+        loading.value = true
+        try {
+            const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+decoded.id)
+            if (!res.ok) throw new Error('Failed to fetch stuff')
+            gamelogs.value = await res.json()
+        } catch (err) {
+            error.value = err.message
+        } finally {
+            loading.value = false
+        }
+    }
+
+    const result_tooltip = (idx) => {
+        switch(idx){
+            default:
+                return "Failure"
+            case 1:
+                return "Success"
+            case 2:
+                return "Ending"
+        }
+    }
+
+    onMounted(fetchGamelogs)
+</script>
+
+<template>
+
+<div>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Remaining vision tokens</th>
+            <th>Remaining wish tokens</th>
+            <th>Remaining truth tokens</th>
+            <th>Result</th>
+            <th>Corrupted card number</th>
+        </tr>
+        <tr v-for="gl in gamelogs"
+            :key="gl.id">
+            <td>{{ gl.game_date }}</td>
+            <td>{{ gl.rt_vision }}</td>
+            <td>{{ gl.rt_wish }}</td>
+            <td>{{ gl.rt_truth }}</td>
+            <td>{{ result_tooltip(gl.result) }}</td>
+            <td>{{ gl.corrupted_card }}</td>
+        </tr>
+    </table>
+</div>
+
+
+</template>
