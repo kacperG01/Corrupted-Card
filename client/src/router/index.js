@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { jwtDecode } from "jwt-decode"
 
 import Home from '../views/Home.vue'
 import About from '../views/About.vue'

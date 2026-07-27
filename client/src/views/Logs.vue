@@ -1,14 +1,10 @@
 <script setup>
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
-    import { useRouter } from "vue-router"
     import { jwtDecode } from "jwt-decode"
-    const router = useRouter()
 
     const token = localStorage.getItem("token")
     const decoded = jwtDecode(token)
-    console.log(token)
-    console.log(decoded)
 
     const gamelogs = ref([])
     const loading = ref(false)
@@ -18,7 +14,7 @@
     const fetchGamelogs = async () => {
         loading.value = true
         try {
-            const res = await fetch('http://localhost:8000/gameLog/read/all')
+            const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+decoded.id)
             if (!res.ok) throw new Error('Failed to fetch stuff')
             gamelogs.value = await res.json()
         } catch (err) {

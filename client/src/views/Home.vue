@@ -1,44 +1,6 @@
 <script setup>
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
-    import { useRouter } from "vue-router"
-
-    const router = useRouter()
-    const showDiv = ref(true)
-
-    const default_val = 25
-    const msg = ref(default_val)
-
-    const sizeChange = (step) => {
-        const newValue = msg.value + step
-
-        if (newValue > 50) 
-        {
-            alert("Nie przesadzaj.")
-        } 
-        else if (newValue < 1) 
-        {
-            alert("Nawet o tym nie myśl.")
-        } 
-        else 
-        {
-            acts.value.push("change by " + step)
-            msg.value = newValue
-        }
-    }
-
-
-    const sizeReset = () => {
-        msg.value = default_val
-        acts.value.push("reset")
-    }
-
-    const gone = () => {
-        showDiv.value = !showDiv.value
-        acts.value.push("gone")
-    }
-
-    var acts = ref(["start"])
 </script>
 
 <template>

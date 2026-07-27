@@ -1,8 +1,8 @@
 <script setup>
     import { ref } from 'vue'
     import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
-    import { useRouter } from "vue-router"
     import { jwtDecode } from "jwt-decode"
+
     import imagefriend from '../assets/audio/imagefriend.mp3'
     import charjoined from '../assets/audio/charjoined.ogg'
     import THE_HOLY from '../assets/audio/THE_HOLY.ogg'
@@ -11,10 +11,6 @@
 
     const token = localStorage.getItem("token")
     const decoded = jwtDecode(token)
-    console.log(token)
-    console.log(decoded)
-
-    const router = useRouter()
 
     var attempts = ref(8)
     var wishes = ref(3)
@@ -64,30 +60,30 @@
         ])
 
     const card_wishes={ 
-        "0":"The Fool wants to help you by highlighting an unrevealed card that isn't corrupted.", 
-        "I":"The Magican can give you one free reveal token he has in his pocket.", 
-        "II":"You can join The High Priestess in prayer to reveal a random highlighted card without spending a token.",
-        "III":"",//By the grace of The Empress, you may copy the last wish you made. If you haven't made any wishes yet, nothing will happen and you'll keep the token.
-        "IV":"",
-        "V":"The Hierophant offers you his wise guidance. Gain a deduction token.",
-        "VI":"The Lovers will give you two numbers. One smaller, one bigger. The number of the corrupted card will be between those two.",
-        "VII":"",
-        "VIII":"",
-        "IX":"",//The Hermit will give you 4 numbers. None of those numbers will belong to the corrupted card.
-        "X":"You may spin the Wheel of Fortune to reveal a random card without spending a token.",
-        "XI":"Justice must always prevail, no matter the cost. Exchange all your wish tokens for deduction tokens.",
-        "XII":"",//The Hanged Man will give you 8 numbers. One of those numbers will belong to the corrupted card.
-        "XIII":"",
-        "XIV":"Your own Temperance will be judged. You shall receive 2 bonus reveal tokens for each wish token you have right now.",
-        "XV":"The Devil offers you a deal: immediately reveal the corrupted card and all highlighted ones, but in return you'll lose all your reveal tokens.",
-        "XVI":"",
-        "XVII":"",
-        "XVIII":"The Moon guides your way. Reveal all highlighted cards",
-        "XIX":"",
-        "XX":"",
-        "XXI":"The World itself is on your side. Reveal every single card that isn't highlighted.",
-        "XXII":"", //You have the opportunity to turn back time. All cards will be hidden and all tokens will be refunded (except for one wish token, that the Time itself will keep).
-        "XXIII":"All hope is lost, but you may force an ending by permanently removing the corrupted card from the deck, without knowing what it was. A hollow victory.",
+        "0":"The Fool has no idea what's going on, but is willing to help you, even if not by much.\n\nHighlight 2 random cards that aren't corrupted.", 
+        "I":"The Magician offers you his lucky trinket.\n\nGain 2 vision tokens.", 
+        "II":"You can join The High Priestess in prayer and someone might answer.\n\n...",
+        "III":"...\n\n...",
+        "IV":"...\n\n...",
+        "V":"The Hierophant offers you his wise guidance.\n\nGain a deduction token.",
+        "VI":"The Lovers agree to help you track down the evil spirit, so that their love can live on.\n\nYou will be given a range of numbers. The corrupted card number will be within that range.",
+        "VII":"You could hitch a ride on The Chariot.\n\nIf the corrupted card is in the same row as The Chariot, reveal it. Other cards will be highlighted, if they aren't already.",
+        "VIII":"...\n\n...",
+        "IX":"You remember the words of an old Hermit. They didn’t make sense to you back then, but now you’re able to connect the dots.\n\nYou’ll be given 4 random numbers that do not belong to the corrupted card.",
+        "X":"You could spin the Wheel and possibly change your fate.\n\nReveal a random card that isn't highlighted. If the card isn't corrupted, trigger its wish effect. If it is, then the wish token will be refunded to you.",
+        "XI":"Justice must always prevail.\n\nExchange all your wish tokens for deduction tokens.",
+        "XII":"Fate got flipped upside down.\n\nReveal all highlighted cards, but hide all revealed ones.",
+        "XIII":"You have an opportunity to banish the evil spirit once and for all, but should you fail, there's no going back.\n\nYou will be given a number. The corrupted card number will be either smaller or bigger by 1. You will, however, be limited to only one deduction token and all revealed cards (except the corrupted one) will be hidden again.",
+        "XIV":"Your Temperance will be put to a test.\n\nGain 2 vision tokens for each wish token you currently have.",
+        "XV":"The Devil offers you a deal. Are you desperate enough?\n\nReveal the corrupted card (if it isn't revealed already) and exchange all your vision tokens for deduction tokens.",
+        "XVI":"From the top of The Tower you have a clear view of the area. Now you know which way to go.\n\nReveal all cards within the column that The Tower is in. The corrupted card cannot be revealed that way.",
+        "XVII":"Wish upon a star and it might just grant you what you desire.\n\nDuring the next turn you have to pick a highlighted card (doesn’t have to be revealed) and trigger its wish effect.",
+        "XVIII":"The Moon guides your way in the dark.\n\nReveal all highlighted cards.",
+        "XIX":"The Sun shines with hope for a better future.\n\nReveal all cards that aren't highlighted.",
+        "XX":"The hour of reckoning is at hand. What will be your fate?\n\nIf the corrupted card has been revealed, double the amount of deduction tokens you have, but sacrifice all vision tokens. Otherwise double the amount of your vision tokens, but lose all wish tokens.",
+        "XXI":"The whole world is on your side.\n\nHighlight a card that is next to the corrupted one. If all of them are highlighted already, reveal the corrupted card instead.",
+        "XXII":"You realize that you need more time to stop the spirit.\n\nBring the game back to its original state, except the card layout will be different and your wish tokens will remain unchanged. The corrupted card number will still be the same.",
+        "XXIII":"All hope is lost. You may force an ending upon the universe to banish the spirit, but you'll never know which card it corrupted. A hollow victory.\n\n...",
     };
     
     const select = (idx, viawish) => {
@@ -209,21 +205,11 @@
             //Fool
             case "0":
                 giveAHint()
+                giveAHint()
                 break;
             //Magican
             case "I":
-                attempts.value = (attempts.value+1)
-                break;
-            //High Priestess
-            case "II":
-                while(true){
-                    var r = Math.ceil(Math.random()*card_list.value.length);
-                    const card = card_list.value[r]
-                    if(card.hinted){
-                        select(r,true)
-                        break;
-                    }
-                }
+                attempts.value = (attempts.value+2)
                 break;
             //Hierophant
             case "V":
@@ -293,8 +279,8 @@
                     }
                 }
                 break;
-            //World
-            case "XXI":
+            //Sun
+            case "XIX":
                 for (let i = 0; i < card_list.value.length; i++) {
                     if(!card_list.value[i].selected && !card_list.value[i].hinted){
                         select(i,true)
