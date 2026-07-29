@@ -7,6 +7,7 @@ import Tarot from '@/views/Tarot.vue'
 import Profile from '@/views/Profile.vue'
 import UserLogin from '@/views/UserLogin.vue'
 import UserRegister from '@/views/UserRegister.vue'
+import testing from '@/views/testing.vue'
 
 
 const router = createRouter({
@@ -53,12 +54,22 @@ const router = createRouter({
       path: '/register',
       name: 'UserRegister',
       component: UserRegister
+    },
+    {
+      path: '/testing',
+      name: 'testing',
+      component: testing
     }
   ]
 })
 
 router.beforeEach((to, from, next) => {
     const token = localStorage.getItem("token")
+
+    if ((to.path === "/login" || to.path === "/register") && token) {
+      next("/")
+      return
+    }
 
     if (to.meta.requiresAuth) {
 

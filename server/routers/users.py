@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Request
 from starlette import status
-from models import Users
+from models import Users, GameLog
 from database import SessionLocal
 from .auth import get_current_user
 from passlib.context import CryptContext
@@ -73,3 +73,20 @@ async def change_avatar(user: user_dependency, db: db_dependency,
     user_model.avatar = new_avatar.new_pic
     db.add(user_model)
     db.commit()
+
+
+
+#Zobacz w jakich dniach obecnie zalogowany użytkownik grał
+@router.get('/getcurrent/dates', status_code=status.HTTP_200_OK)
+async def get_user_dates(user: user_dependency, db: db_dependency):
+    if user is None:
+        raise HTTPException(status_code=401, detail='Authentication Failed')
+    
+    result = db.query(GameLog.game_date).filter(GameLog.user_id == user.get('id')).distinct()
+
+    return [
+        {
+            "date": row.game_date
+        }
+        for row in result
+    ]

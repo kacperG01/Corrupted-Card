@@ -163,6 +163,49 @@ async def count_bydate_specific(db: db_dependency, gamelog_date: date = Path()):
 
 
 
+#Liczy ile razy pojawiły się poszczególne numery kart
+@router.get("/count/card/all", status_code=status.HTTP_200_OK)
+async def count_bycard_all(db: db_dependency):
+
+    #Nie wymaga autentykacji
+    result = (
+        db.query(GameLog.corrupted_card.label("number"), 
+                 func.count(GameLog.id).label("count"))
+        .group_by(GameLog.corrupted_card)
+        .all()
+    )
+
+    return [
+        {
+            "number": row.number,
+            "count": row.count
+        }
+        for row in result
+    ]
+
+
+
+#Liczy ile sukcesów i porażek wszyscy gracze mieli
+@router.get("/count/result/all", status_code=status.HTTP_200_OK)
+async def count_byresult_all(db: db_dependency):
+
+    #Nie wymaga autentykacji
+    result = (
+        db.query(GameLog.result.label("result"), 
+                 func.count(GameLog.id).label("count"))
+        .group_by(GameLog.result)
+        .all()
+    )
+
+    return [
+        {
+            "result": row.result,
+            "count": row.count
+        }
+        for row in result
+    ]
+
+
 #====================[POST]====================
 
 

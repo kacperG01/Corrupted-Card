@@ -1,25 +1,16 @@
 <script setup>
-  const isTokenValid = () => {
-    const token = localStorage.getItem("token")
+import { useLoginTokenStore } from './store/logtoken'
+const logtok = useLoginTokenStore()
 
-    if (!token) {
-      return false
-    }
-    return true
-  }
-
-  const logOut = () => {
-    localStorage.removeItem("token")
-  }
 </script>
 
 <template>
-  <nav v-if="isTokenValid()">
+  <nav v-if="logtok.loggedIn">
     <router-link to="/">Home</router-link> |
     <router-link to="/tarot">Play</router-link> |
     <router-link to="/about">About</router-link>|
     <router-link to="/profile">Profile</router-link>
-    <button v-on:click="logOut()">Log out</button>
+    <button v-on:click="logtok.logout()">Log out</button>
   </nav>
   <router-view />
 </template>

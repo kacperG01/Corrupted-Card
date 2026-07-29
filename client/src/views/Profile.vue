@@ -7,9 +7,28 @@
     const decoded = jwtDecode(token)
 
     const gamelogs = ref([])
+    const playerdates = ref([])
     const loading = ref(false)
     const error = ref('')
 
+    const fetchPlayerDates = async () => {
+        loading.value = true
+        try {
+            const res = await fetch('http://localhost:8000/user/getcurrent/dates', {
+                            method: 'GET',
+                            headers: { 'Content-Type': 'application/json' ,
+                                        "Authorization": `Bearer ${token}`
+                            }
+                        })
+
+            if (!res.ok) throw new Error('Failed to fetch stuff')
+            playerdates.value = await res.json()
+        } catch (err) {
+            error.value = err.message
+        } finally {
+            loading.value = false
+        }
+    }
 
     const fetchGamelogs = async () => {
         loading.value = true
@@ -35,12 +54,16 @@
         }
     }
 
-    onMounted(fetchGamelogs)
+    onMounted(() => {
+        fetchPlayerDates()
+        fetchGamelogs()
+    })
 </script>
 
 <template>
 
 <div>
+    <p v-for="pd in playerdates">{{ pd.date }}</p>
 
     <table>
         <tr>

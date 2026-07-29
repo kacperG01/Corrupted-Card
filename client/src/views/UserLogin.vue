@@ -3,6 +3,9 @@ import { ref } from "vue"
 import axios from "axios"
 import { useRouter } from "vue-router"
 import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
+import { useLoginTokenStore } from '../store/logtoken'
+
+const logtok = useLoginTokenStore()
 
 const router = useRouter()
 
@@ -25,8 +28,7 @@ const login = async () => {
             }
         )
 
-        localStorage.setItem("token", response.data.access_token)
-
+        logtok.login(response.data.access_token)
         router.push("/")
     }
     catch (error) {
