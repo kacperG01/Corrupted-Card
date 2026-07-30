@@ -1,15 +1,19 @@
 <script setup>
     import { ref } from 'vue'
-    import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
     import { jwtDecode } from "jwt-decode"
+    import { useLoginTokenStore } from '@/store/logtoken'
+    import { useAvatarStore } from '@/store/avatar'
+    import { onBeforeMount, onMounted, onUpdated, onUnmounted, onErrorCaptured } from 'vue'
 
-    const token = localStorage.getItem("token")
-    const decoded = jwtDecode(token)
+    const logtok = useLoginTokenStore()
+    const avatarstore = useAvatarStore()
 
     const gamelogs = ref([])
     const playerdates = ref([])
     const loading = ref(false)
-    const error = ref('')
+    const error = ref('all')
+
+    const date_select = ref('')
 
     const fetchPlayerDates = async () => {
         loading.value = true
@@ -17,7 +21,7 @@
             const res = await fetch('http://localhost:8000/user/getcurrent/dates', {
                             method: 'GET',
                             headers: { 'Content-Type': 'application/json' ,
-                                        "Authorization": `Bearer ${token}`
+                                        "Authorization": `Bearer ${logtok.get_token()}`
                             }
                         })
 
@@ -33,7 +37,7 @@
     const fetchGamelogs = async () => {
         loading.value = true
         try {
-            const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+decoded.id)
+            const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id)
             if (!res.ok) throw new Error('Failed to fetch stuff')
             gamelogs.value = await res.json()
         } catch (err) {
@@ -54,6 +58,29 @@
         }
     }
 
+    const fetchByFilteredDates = async () => {
+        if(date_select.value == "all")
+        {
+            try {
+                const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id)
+                if (!res.ok) throw new Error('Failed to fetch stuff')
+                gamelogs.value = await res.json()
+            } catch (err) {
+                error.value = err.message
+            }
+        }
+        else 
+        {
+            try {
+                const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id+'/'+date_select.value)
+                if (!res.ok) throw new Error('Failed to fetch stuff')
+                gamelogs.value = await res.json()
+            } catch (err) {
+                error.value = err.message
+            }
+        }
+    }
+
     onMounted(() => {
         fetchPlayerDates()
         fetchGamelogs()
@@ -63,7 +90,14 @@
 <template>
 
 <div>
-    <p v-for="pd in playerdates">{{ pd.date }}</p>
+    <div :style="{ color: avatarstore.avatar_color }">
+        <img :src="avatarstore.avatar">{{ logtok.get_decoded_token().sub }}<br/>{{avatarstore.avatar_label}}
+    </div>
+
+    <select v-model="date_select" @change="fetchByFilteredDates()">
+        <option value="all">All-time</option>
+        <option v-for="pd in playerdates" :value="pd.date">{{ pd.date }}</option>
+    </select>
 
     <table>
         <tr>
