@@ -47,7 +47,7 @@
           {lbl: 'Judgement',            num: 'XX', txtclr: 'crimson', selected: false, corrupted: false, hinted: false,         filesrc: "/images/20_judgement.png", digit: 20},
           {lbl: 'The World',            num: 'XXI', txtclr: 'lime', selected: false, corrupted: false, hinted: false,           filesrc: "/images/21_world.png", digit: 21},
           {lbl: 'Time',                 num: 'XXII', txtclr: 'goldenrod', selected: false, corrupted: false, hinted: false,     filesrc: "/images/22_time.png", digit: 22},
-          {lbl: 'The Ending',           num: 'XXIII', txtclr: 'grey', selected: false, corrupted: false, hinted: false,         filesrc: "/images/23_ending.png", digit: 23},
+          {lbl: 'The End',           num: 'XXIII', txtclr: 'grey', selected: false, corrupted: false, hinted: false,         filesrc: "/images/23_ending.png", digit: 23},
         ])
 
     const game_states = ref([

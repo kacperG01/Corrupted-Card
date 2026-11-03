@@ -11,9 +11,10 @@
     const gamelogs = ref([])
     const playerdates = ref([])
     const loading = ref(false)
-    const error = ref('all')
+    const error = ref('')
 
-    const date_select = ref('')
+    const date_select = ref('all')
+    const pic_select = ref()
 
     const fetchPlayerDates = async () => {
         loading.value = true
@@ -40,6 +41,7 @@
             const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id)
             if (!res.ok) throw new Error('Failed to fetch stuff')
             gamelogs.value = await res.json()
+            fetchWinRate()
         } catch (err) {
             error.value = err.message
         } finally {
@@ -65,6 +67,7 @@
                 const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id)
                 if (!res.ok) throw new Error('Failed to fetch stuff')
                 gamelogs.value = await res.json()
+                fetchWinRate()
             } catch (err) {
                 error.value = err.message
             }
@@ -75,9 +78,41 @@
                 const res = await fetch('http://localhost:8000/gameLog/read/byuser/'+logtok.get_decoded_token().id+'/'+date_select.value)
                 if (!res.ok) throw new Error('Failed to fetch stuff')
                 gamelogs.value = await res.json()
+                fetchWinRate()
             } catch (err) {
                 error.value = err.message
             }
+        }
+    }
+
+    const fetchWinRate = () => {
+        let all = 0;
+        let wins = 0;
+        for (let i = 0; i < gamelogs.value.length; i++) {
+            all = all + 1
+            if(gamelogs.value[i].result == 1){
+                wins = wins + 1
+            }
+        }
+
+        return (wins / all)*100
+    }
+
+    const changeProfilePic = async () => {
+        try {
+            //avatarstore.avatar = 
+            const res = await fetch('http://localhost:8000/user/avatar/'+pic_select.value, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' ,
+                                "Authorization": `Bearer ${logtok.get_decoded_token()}`
+                    },
+                    body: JSON.stringify(payload),
+                })
+            if (!res.ok) throw new Error('Failed to fetch stuff')
+            gamelogs.value = await res.json()
+        } catch (err) {
+            error.value = err.message
+            console.log(error.value)
         }
     }
 
@@ -90,9 +125,25 @@
 <template>
 
 <div>
-    <div :style="{ color: avatarstore.avatar_color }">
-        <img :src="avatarstore.avatar">{{ logtok.get_decoded_token().sub }}<br/>{{avatarstore.avatar_label}}
+    Greetings. You are...
+    <div :style="{ 
+                color: avatarstore.avatar_color,
+                border: '1px solid ' + avatarstore.avatar_color,
+                width: '150px',
+                textAlign: 'center'
+            }">
+        <img :src="avatarstore.avatar">
+        <br/>
+        <span :style="{ 
+                fontWeight: 'bold',
+                fontSize: '20px'
+            }">{{ logtok.get_decoded_token().sub }}</span>
+        <br/>
+        {{avatarstore.avatar_label}} {{ logtok.get_decoded_token().role }}
     </div>
+
+    <br/>
+    <br/>
 
     <select v-model="date_select" @change="fetchByFilteredDates()">
         <option value="all">All-time</option>
@@ -120,5 +171,45 @@
     </table>
 </div>
 
+<p>Win rate: {{ fetchWinRate() }}%</p>
+
+<br/>
+<br/>
+Change profile picture:
+<form>
+    <select v-model="pic_select">
+        <option :value=0>The Fool</option>
+        <option :value=1>The Magican</option>
+        <option :value=2>The High Priestess</option>
+        <option :value=3>The Empress</option>
+        <option :value=4>The Emperor</option>
+        <option :value=5>The Hierophant</option>
+        <option :value=6>The Lovers</option>
+        <option :value=7>The Chariot</option>
+        <option :value=8>Strength</option>
+        <option :value=9>The Hermit</option>
+        <option :value=10>Wheel of Fortune</option>
+        <option :value=11>Justice</option>
+        <option :value=12>The Hanged Man</option>
+        <option :value=13>Death</option>
+        <option :value=14>Temperance</option>
+        <option :value=15>The Devil</option>
+        <option :value=16>The Tower</option>
+        <option :value=17>The Star</option>
+        <option :value=18>The Moon</option>
+        <option :value=19>The Sun</option>
+        <option :value=20>Judgement</option>
+        <option :value=21>The World</option>
+        <option :value=22>Time</option>
+        <option :value=23>The End</option>
+    </select>
+    <br/>
+    <button v-on:click="changeProfilePic()">Change</button>
+</form>
+
 
 </template>
+
+<style scoped>
+
+</style>

@@ -1,7 +1,7 @@
 from typing import Annotated
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Request
 from starlette import status
 from models import Users, GameLog
 from database import SessionLocal
@@ -63,14 +63,13 @@ async def change_password(user: user_dependency, db: db_dependency,
 
 
 #Zmień awatar obecnie zalogowanego użytkownika.
-@router.put("/avatar", status_code=status.HTTP_204_NO_CONTENT)
-async def change_avatar(user: user_dependency, db: db_dependency,
-                          new_avatar: NewAvatar):
+@router.put("/avatar/{avatar_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def change_avatar(user: user_dependency, db: db_dependency, avatar_id: int = Path(ge=0, le=24)):
     if user is None:
         raise HTTPException(status_code=401, detail='Authentication Failed')
     user_model = db.query(Users).filter(Users.id == user.get('id')).first()
     
-    user_model.avatar = new_avatar.new_pic
+    user_model.avatar = avatar_id
     db.add(user_model)
     db.commit()
 

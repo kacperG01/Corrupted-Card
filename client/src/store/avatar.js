@@ -20,16 +20,16 @@ export const useAvatarStore = defineStore('avatar', () => {
           {lbl: 'The mysterious',   txtclr: 'rosybrown', filesrc:       "/images/12_hangedman.png"},
           {lbl: 'The grim',         txtclr: 'gray', filesrc:            "/images/13_death.png"},
           {lbl: 'The abstemious',   txtclr: 'wheat', filesrc:           "/images/14_temperance.png"},
-          {lbl: 'The risk-taker',   txtclr: 'red', filesrc:             "/images/15_devil.png"},
+          {lbl: 'The desperate',    txtclr: 'red', filesrc:             "/images/15_devil.png"},
           {lbl: 'The grandiose',    txtclr: 'firebrick', filesrc:       "/images/16_tower.png"},
-          {lbl: 'The dreamer',      txtclr: 'white', filesrc:           "/images/17_star.png"},
-          {lbl: 'The loner',        txtclr: 'cadetblue', filesrc:       "/images/18_moon.png"},
+          {lbl: 'The starstruck',   txtclr: 'white', filesrc:           "/images/17_star.png"},
+          {lbl: 'The lonely',       txtclr: 'cadetblue', filesrc:       "/images/18_moon.png"},
           {lbl: 'The radiant',      txtclr: 'yellow', filesrc:          "/images/19_sun.png"},
           {lbl: 'The zealous',      txtclr: 'crimson', filesrc:         "/images/20_judgement.png"},
           {lbl: 'The benevolent',   txtclr: 'lime', filesrc:            "/images/21_world.png"},
-          {lbl: 'The wanderer',     txtclr: 'goldenrod', filesrc:       "/images/22_time.png"},
-          {lbl: 'The world-ender',  txtclr: 'grey', filesrc:            "/images/23_ending.png"}//,
-          //{lbl: 'The unknown', txtclr: 'palevioletred', filesrc: "/images/0_fool.png"},
+          {lbl: 'The wandering',    txtclr: 'goldenrod', filesrc:       "/images/22_time.png"},
+          {lbl: 'The world-ending', txtclr: 'grey', filesrc:            "/images/23_ending.png"}//,
+        //{lbl: 'The unknown',      txtclr: 'black', filesrc:           "/images/x_me.png"},
         ])
 
 
